@@ -34,14 +34,6 @@
       "http_client": "direct-client",
       "update_interval": "24h0m0s",
       "path": "./providers/C.json"
-    },
-    {
-      "tag": "D",
-      "type": "remote",
-      "url": "http://127.0.0.1:3000/download/tg?target=sing-box",
-      "http_client": "direct-client",
-      "update_interval": "24h0m0s",
-      "path": "./providers/D.json"
     }
   ],
   "experimental": {
@@ -307,44 +299,14 @@
     {
       "type": "ebpf",
       "tag": "ebpf-in",
-      "network": [
-        "tcp",
-        "udp"
-      ],
-      "bypass_rule_set": [
-        "cnip"
-      ],
       "local": {
         "enabled": true,
         "data_plane": "cgroup",
         "dns_mode": "respect_policy",
-        "ipv6": true,
         "bypass_private_address": true,
-        "include_uid": [],
-        "include_uid_range": [],
-        "exclude_uid": [],
-        "exclude_uid_range": [],
-        "include_android_user": [],
-        "include_package": [],
-        "exclude_package": [],
-        "bypass_port": [],
-        "bypass_port_range": []
-      },
-      "shared": {
-        "enabled": true,
-        "data_plane": "packet_rewrite",
-        "dns_mode": "respect_policy",
-        "interface": [
-          "wlan1"
-        ],
-        "ipv6": true,
-        "bypass_private_address": true,
-        "include_source_cidr": [],
-        "exclude_source_cidr": [],
-        "include_mac_address": [],
-        "exclude_mac_address": [],
-        "bypass_port": [],
-        "bypass_port_range": []
+        "bypass_rule_set": [
+          "cnip"
+        ]
       }
     }
   ],
@@ -408,6 +370,15 @@
       ],
       "default": "🚀 Auto",
       "interrupt_exist_connections": true
+    },
+    {
+      "tag": "🏸 Sports",
+      "type": "selector",
+      "outbounds": [
+        "mitm",
+        "direct"
+      ],
+      "default": "direct"
     },
     {
       "type": "urltest",
@@ -478,8 +449,11 @@
       "domain_resolver": "direct-dns"
     },
     {
-      "type": "block",
-      "tag": "block"
+      "type": "http",
+      "tag": "mitm",
+      "server": "127.0.0.1",
+      "server_port": 8080,
+      "version": 1
     }
   ],
   "route": {
@@ -489,10 +463,17 @@
     "find_process": false,
     "rule_set": [
       {
+        "tag": "cnip",
+        "type": "remote",
+        "format": "binary",
+        "path": "./rule_provider/cnip.srs",
+        "url": "https://v6.gh-proxy.org/https://raw.githubusercontent.com/qlenlen/singbox-cnip/main/cnip.srs",
+        "http_client": "direct-client"
+      },
+      {
         "tag": [
           "ai",
           "cn",
-          "cnip",
           "fakeip-filter",
           "gfw",
           "proxy",
@@ -537,22 +518,31 @@
     ],
     "rules": [
       {
+        "port": 53,
+        "action": "hijack-dns"
+      },
+      {
+        "action": "route",
+        "domain": [
+          "services.googleapis.cn"
+        ],
+        "outbound": "🧭 Google Services"
+      },
+      {
+        "action": "route",
+        "domain_keyword": [
+          "ziyun188"
+        ],
+        "outbound": "🏸 Sports"
+      },
+      {
         "rule_set": "telegramip",
         "invert": true,
         "action": "sniff",
         "timeout": "300ms"
       },
       {
-        "type": "logical",
-        "mode": "or",
-        "rules": [
-          {
-            "protocol": "dns"
-          },
-          {
-            "port": 53
-          }
-        ],
+        "protocol": "dns",
         "action": "hijack-dns"
       },
       {
