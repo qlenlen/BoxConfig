@@ -159,12 +159,6 @@
         "server": "dns_hosts"
       },
       {
-        "domain_keyword": [
-          "ziyun188"
-        ],
-        "server": "fakeip-dns"
-      },
-      {
         "rule_set": [
           "Google_FCM"
         ],
@@ -448,10 +442,17 @@
     "find_process": false,
     "rule_set": [
       {
+        "tag": "cnip",
+        "type": "remote",
+        "format": "binary",
+        "path": "./rule_provider/cnip.srs",
+        "url": "https://v6.gh-proxy.org/https://raw.githubusercontent.com/qlenlen/singbox-cnip/main/cnip.srs",
+        "http_client": "direct-client"
+      },
+      {
         "tag": [
           "ai",
           "cn",
-          "cnip",
           "fakeip-filter",
           "gfw",
           "proxy",
@@ -498,9 +499,6 @@
       {
         "port": 53,
         "action": "hijack-dns"
-      },
-      {
-        "action": "resolve"
       },
       {
         "action": "route",
