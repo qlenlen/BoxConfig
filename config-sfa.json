@@ -510,6 +510,13 @@
       {
         "action": "route",
         "domain_keyword": [
+          "--ngstr-lra8j"
+        ],
+        "outbound": "direct"
+      },
+      {
+        "action": "route",
+        "domain_keyword": [
           "ziyun188"
         ],
         "outbound": "🏸 Sports"
