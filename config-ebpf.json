@@ -168,7 +168,7 @@
       },
       {
         "rule_set": [
-          "Google_FCM"
+          "FCM"
         ],
         "server": "google-doh"
       },
@@ -500,11 +500,11 @@
         "url": "https://v6.gh-proxy.org/https://raw.githubusercontent.com/CHIZI-0618/v2ray-rules-dat/release/singbox_rule_set/{tag}.srs"
       },
       {
-        "tag": "Google_FCM",
+        "tag": "FCM",
         "type": "remote",
         "format": "binary",
-        "path": "./rule_provider/Google_FCM.srs",
-        "url": "https://v6.gh-proxy.org/https://raw.githubusercontent.com/milangree/rules/main/rules/singbox/GoogleFCM/GoogleFCM.srs",
+        "path": "./rule_provider/FCM.srs",
+        "url": "https://v6.gh-proxy.org/https://github.com/musiyun124/ruleset_geodata/raw/refs/heads/sing/fcm.srs",
         "http_client": "direct-client"
       },
       {
@@ -622,7 +622,7 @@
         "mode": "or",
         "rules": [
           {
-            "rule_set": "Google_FCM"
+            "rule_set": "FCM"
           },
           {
             "port": 5228
