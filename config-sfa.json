@@ -515,13 +515,6 @@
         "outbound": "direct"
       },
       {
-        "action": "route",
-        "domain_keyword": [
-          "ziyun188"
-        ],
-        "outbound": "🏸 Sports"
-      },
-      {
         "action": "bypass",
         "rule_set": "cnip"
       },
@@ -578,6 +571,13 @@
         ],
         "action": "reject",
         "method": "default"
+      },
+      {
+        "domain": [
+          "mini.ecnu-api2.ziyun188.com"
+        ],
+        "action": "route",
+        "outbound": "🏸 Sports"
       },
       {
         "clash_mode": "Global",
