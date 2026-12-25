@@ -508,13 +508,6 @@
         "outbound": "🧭 Google Services"
       },
       {
-        "action": "route",
-        "domain_keyword": [
-          "--ngstr-lra8j"
-        ],
-        "outbound": "direct"
-      },
-      {
         "action": "bypass",
         "rule_set": "cnip"
       },
